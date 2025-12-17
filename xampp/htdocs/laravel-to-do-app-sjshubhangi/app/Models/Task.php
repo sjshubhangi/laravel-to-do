@@ -10,9 +10,8 @@ class Task extends Model
     /** @use HasFactory<\Database\Factories\TaskFactory> */
     use HasFactory;
 
-    protected $fillable = [
-        'description',
-    ];
+    protected $fillable = ['description', 'due_date', 'done'];
+
 
     protected $casts = [
         'due_date' => 'date',
