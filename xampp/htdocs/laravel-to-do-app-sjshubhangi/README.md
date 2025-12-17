@@ -1,22 +1,109 @@
-[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=22073518&assignment_repo_type=AssignmentRepo)
-Tadieu
-======
+Task Management App (Laravel + Basecoat UI)
+===========================================
 
-This is Tadieu, a todo app.
+A clean and functional task management application built using Laravel, Blade, and Basecoat UI. 
+This project demonstrates CRUD operations, inline editing, validation, filtering, and clean RESTful routing.
 
+------------------------------------------------------------
+Features
+------------------------------------------------------------
+
+1. Add Tasks
+   - Description (required)
+   - Optional due date (must be today or later)
+   - Validation with clear error messages
+
+2. Edit Tasks
+   - Inline editing inside the task list
+   - Update description and due date
+   - Past due dates allowed if unchanged
+   - Prevents Add form from receiving old() values
+
+3. Mark Tasks as Done
+   - Separate PATCH route
+   - Clean UI button
+   - Completed tasks crossed out
+
+4. Filter Tasks
+   - All
+   - Open
+   - Overdue
+
+5. UI
+   - Built using Basecoat components
+   - Multiline textarea for long descriptions
+   - Clean spacing and layout
+
+------------------------------------------------------------
+Tech Stack
+------------------------------------------------------------
+
+- Laravel 10
+- Blade Templates
+- Basecoat UI
+- MySQL / SQLite
+- PHP 8+
+
+------------------------------------------------------------
 Installation
-------------
+------------------------------------------------------------
 
-This assumes you have Laravel Herd setup.
+1. Clone the repository:
+   git clone https://github.com/technotwist/laravel-to-do-app-sjshubhangi.git
 
-1. Clone this repository
-2. Install dependencies: `composer install`
-3. Copy default env and generate key: `cp .env.example .env && php artisan key:generate`
-4. Run migrations: `php artisan migrate`
-5. Seed the databse: `php artisan db:seed`
-6. Install NodeJS dependencies: `npm ci`
+2. Install dependencies:
+   composer install
 
-Development
------------
+3. Create environment file:
+   cp .env.example .env
 
-Start the dev server with `npm run dev` and open `http://tadieu.test`.
+4. Generate app key:
+   php artisan key:generate
+
+5. Run migrations:
+   php artisan migrate
+
+6. Start the server:
+   php artisan serve
+
+Visit the app at:
+http://127.0.0.1:8000
+
+------------------------------------------------------------
+Routes Overview
+------------------------------------------------------------
+
+GET     /                     List tasks + filter
+POST    /tasks                Add new task
+PATCH   /tasks/{task}         Update task details
+PATCH   /tasks/{task}/done    Mark task as done
+
+------------------------------------------------------------
+Validation Rules
+------------------------------------------------------------
+
+Add Task:
+- new_description: required
+- new_due_date: nullable, date, after_or_equal:today
+
+Edit Task:
+- edit_description: required
+- edit_due_date: nullable, date, after_or_equal:today (only if changed)
+
+------------------------------------------------------------
+Code Quality Highlights
+------------------------------------------------------------
+
+- Separate Request classes for Add and Edit
+- Clean RESTful routes
+- Manual mapping of edit fields to DB columns
+- Prevents Add form from being filled during Edit errors
+- Inline edit UI with proper error handling
+- Past due dates allowed when unchanged
+
+------------------------------------------------------------
+Author
+------------------------------------------------------------
+
+Shubhangi
+Senior Software Engineer (Laravel, PHP, MySQL)
